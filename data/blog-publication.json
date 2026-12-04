@@ -3,6 +3,13 @@
   "planned_custom_domain": "https://blog.thomas.jiralerspong.com",
   "recent_posts": [
     {
+      "path": "/p/the-age-of-understanding",
+      "title": "The Age of Understanding",
+      "description": "Chasing benchmarks got us intelligent machines. It is time for AI to become a mature science aimed at understanding them.",
+      "published": "2026-12-04T16:56:03+00:00",
+      "image": "https://substackcdn.com/image/fetch/$s_!p9z4!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F7c4ab7a1-f2a8-42e3-b981-2343ff08b4ce_887x1774.jpeg"
+    },
+    {
       "path": "/p/chasing-the-karpathy-peak",
       "title": "Chasing the Karpathy Peak (and Falling Off Slop Cliff): Confessions from Slopaholics Anonymous",
       "description": "How I became a slopaholic, who’s most at risk, and how to avoid it (or recover)",
