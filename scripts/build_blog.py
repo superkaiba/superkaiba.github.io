@@ -112,6 +112,22 @@ def refresh(config, offline=False):
         return fallback
 
 
+def apply_cover_overrides(config, posts, root=ROOT):
+    """Swap in a site-hosted card image where the Substack cover suits the card poorly."""
+    overrides = config.get("cover_overrides", {})
+    result = []
+    for post in posts:
+        image = overrides.get(post["path"])
+        if image:
+            if (re.fullmatch(r"/assets/images/blog/[a-z0-9-]+\.(?:jpg|png|webp)", image)
+                    and (root / image.lstrip("/")).is_file()):
+                post = {**post, "image": image}
+            else:
+                print(f"::warning::Ignoring missing cover override {image} for {post['path']}")
+        result.append(post)
+    return result
+
+
 def render_latest(publication, posts):
     cards = []
     for post in posts[:2]:
@@ -184,7 +200,7 @@ def main():
     args = parser.parse_args()
     config_path = ROOT / "data/blog-publication.json"
     config = json.loads(config_path.read_text())
-    posts = refresh(config, args.offline)
+    posts = apply_cover_overrides(config, refresh(config, args.offline))
     update_pages(ROOT, config, posts)
     config["recent_posts"] = posts
     config_path.write_text(json.dumps(config, ensure_ascii=False, indent=2) + "\n")

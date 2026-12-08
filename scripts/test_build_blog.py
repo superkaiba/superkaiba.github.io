@@ -58,6 +58,19 @@ class BlogTests(unittest.TestCase):
             with patch.object(blog, 'CACHE', cache), patch.object(blog, 'urlopen', side_effect=URLError('unavailable')):
                 self.assertEqual(blog.refresh(config), newer)
 
+    def test_cover_override_replaces_feed_image_only_when_file_exists(self):
+        posts = blog.parse_feed(feed(item("first"), item("second", "Mon, 26 Oct 2026 12:00:00 GMT")))
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root/'assets/images/blog').mkdir(parents=True)
+            (root/'assets/images/blog/first.jpg').write_bytes(b'jpg')
+            config = {"cover_overrides": {"/p/first": "/assets/images/blog/first.jpg",
+                                          "/p/second": "/assets/images/blog/missing.jpg"}}
+            result = blog.apply_cover_overrides(config, posts, root)
+        self.assertEqual(result[0]["image"], "/assets/images/blog/first.jpg")
+        self.assertEqual(result[1]["image"], posts[1]["image"])
+        self.assertIn('src="/assets/images/blog/first.jpg"', blog.render_latest(blog.CUSTOM, result))
+
     def test_archive_body_and_original_rss_are_preserved(self):
         posts = blog.parse_feed(feed(item()))
         config = {"publication_url":blog.CUSTOM, "recent_posts":posts}
