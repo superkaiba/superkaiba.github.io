@@ -56,10 +56,27 @@ jobs:
       - name: Setup Pages
         uses: actions/configure-pages@v4
 
+      - name: Prepare Pages without raw project files
+        run: |
+          rsync -a --exclude='/.git/' --exclude='/.github/' --exclude='/.cache/' \
+            --exclude='/content/projects/' --exclude='/projects/**.md' \
+            ./ "$RUNNER_TEMP/site/"
+          cd "$RUNNER_TEMP/site"
+          python - <<'PY'
+          from pathlib import Path
+          projects = Path("projects")
+          if Path("content/projects").exists() or any(projects.rglob("*.md")):
+              raise SystemExit("Unexpected project Markdown in Pages upload")
+          for page in projects.rglob("*.html"):
+              head = page.read_text().split("</head>", 1)[0]
+              if '<meta name="robots" content="noindex">' not in head:
+                  raise SystemExit(f"Missing noindex on {page}")
+          PY
+
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: '.'
+          path: '${{ runner.temp }}/site'
 
   # Deploy in its own job, as the deploy-pages README recommends. When the
   # deploy step ran right after the upload in the same job, GitHub sometimes

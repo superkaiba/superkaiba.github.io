@@ -96,6 +96,12 @@ Unpublished content.
         with patch.multiple(build_projects, ROOT=self.root, CONTENT=self.content, DEST=self.dest):
             build_projects.main()
 
+    def test_catalogue_contents_proposals_and_redirects_request_noindex(self):
+        for page in ("index.html", "contents/index.html", "alpha/index.html", "old-alpha/index.html"):
+            with self.subTest(page=page):
+                head = (self.dest / page).read_text().split("</head>", 1)[0]
+                self.assertEqual(head.count('<meta name="robots" content="noindex">'), 1)
+
     def test_standalone_page_contains_one_project_with_working_assets_and_links(self):
         html = (self.dest / "alpha/index.html").read_text()
         self.assertIn("<h1>Alpha &amp; one</h1>", html)

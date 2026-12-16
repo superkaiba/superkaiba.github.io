@@ -63,6 +63,8 @@ Use descriptive, visibly underlined links. Sidebar headings are stronger than na
 
 ### Project catalogue
 
+Keep shared project URLs accessible by link. The generator adds `noindex` to every HTML page under `/projects/`, including redirects. Leave these URLs crawlable in `robots.txt` so search engines can read that instruction. The Pages upload excludes project Markdown sources and generated notes. The repository and its history are public, so keep confidential work elsewhere.
+
 The dedicated table of contents is https://thomas.jiralerspong.com/projects/contents/. It lists published project titles by status, with links to their standalone pages. Individual pages and the full catalogue link to it. The `contents` filename is reserved for this generated page.
 
 The permanent URL is https://thomas.jiralerspong.com/projects/. All proposals appear directly on that page, with a scrolling table of contents matching the main site's navigation. The sections are In Progress, Fleshed Out, Draft (slop), Completed, and Archived, in that order. Fleshed Out holds worked-out proposals; Draft (slop) holds rough seeds and quick AI-expanded ideas that have not been worked through yet. The old `#not-started` link lands on Draft (slop). Both the catalogue and contents pages open with a bar of links to each section and a Collapse all / Expand all button; each section is a native disclosure (Archived starts collapsed), and links into a section open it. Each page remembers which sections a visitor left open (browser localStorage), so they stay that way on return. Each project also has a standalone page based on its filename, such as https://thomas.jiralerspong.com/projects/self-reflection/. Catalogue titles open these pages. Existing section links such as https://thomas.jiralerspong.com/projects/#self-reflection still work.
@@ -120,4 +122,4 @@ The `overleaf-resume/` submodule contains the LaTeX sources. The active document
 
 ## Deployment
 
-Pushing `master` triggers `.github/workflows/deploy.yml`, which deploys this repository to the existing GitHub Pages site. Confirm that the workflow succeeds and verify https://thomas.jiralerspong.com/ after publishing. Production pages must not include preview URLs or `noindex` directives.
+Pushing `master` triggers `.github/workflows/deploy.yml`, which deploys this repository to the existing GitHub Pages site. Confirm that the workflow succeeds and verify https://thomas.jiralerspong.com/ after publishing. Keep preview URLs out of production. Preserve `noindex` on project pages and Draft Studio and keep the main site indexable.

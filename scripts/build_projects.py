@@ -15,6 +15,7 @@ ROOT = Path(__file__).resolve().parents[1]
 CONTENT = ROOT / "content" / "projects"
 DEST = ROOT / "projects"
 HOME_URL = "https://thomas.jiralerspong.com/"
+PROJECT_ROBOTS = '<meta name="robots" content="noindex">'
 # (section heading, anchor, status value used in the Markdown frontmatter)
 GROUPS = [
     ("In Progress", "in-progress", "In progress"),
@@ -175,6 +176,7 @@ def render_page(body, toc, versions, project=None, contents=False):
     current_section = "Overview" if project else GROUPS[0][0]
     return f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+{PROJECT_ROBOTS}
 <title>{title} · Thomas Jiralerspong</title>
 <link rel="canonical" href="{canonical}">
 <meta property="og:title" content="{title} · Thomas Jiralerspong"><meta property="og:url" content="{canonical}"><meta property="og:type" content="website">
@@ -235,7 +237,7 @@ def render_contents_page(projects, versions):
 
 def render_project_redirect(project):
     slug, title = project["slug"], escape(project["title"])
-    return f'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="refresh" content="0;url=../{slug}/"><title>{title} · Thomas Jiralerspong</title><link rel="canonical" href="{HOME_URL}projects/{slug}/"></head><body><p><a href="../{slug}/">{title}</a></p></body></html>\n'
+    return f'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">{PROJECT_ROBOTS}<meta http-equiv="refresh" content="0;url=../{slug}/"><title>{title} · Thomas Jiralerspong</title><link rel="canonical" href="{HOME_URL}projects/{slug}/"></head><body><p><a href="../{slug}/">{title}</a></p></body></html>\n'
 
 
 def render_markdown(body, math_enabled=False):
