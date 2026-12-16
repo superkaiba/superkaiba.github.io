@@ -63,7 +63,7 @@ Use descriptive, visibly underlined links. Sidebar headings are stronger than na
 
 ### Project catalogue
 
-Keep shared project URLs accessible by link. The generator adds `noindex` to every HTML page under `/projects/`, including redirects. Leave these URLs crawlable in `robots.txt` so search engines can read that instruction. The Pages upload excludes project Markdown sources and generated notes. The repository and its history are public, so keep confidential work elsewhere.
+Keep shared project URLs accessible by link. The generator adds `noindex` to every HTML page under `/projects/`, including redirects. Allow Googlebot and Bingbot to crawl these pages so they can read that instruction. Keep the separate `OAI-SearchBot` exclusion for project paths and preserve the existing restriction on `/unlisted/` in both groups. The Pages upload excludes project Markdown sources and generated notes. The repository and its history are public, so keep confidential work elsewhere.
 
 The dedicated table of contents is https://thomas.jiralerspong.com/projects/contents/. It lists published project titles by status, with links to their standalone pages. Individual pages and the full catalogue link to it. The `contents` filename is reserved for this generated page.
 

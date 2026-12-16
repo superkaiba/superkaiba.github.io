@@ -1,2 +1,7 @@
+User-agent: OAI-SearchBot
+Disallow: /projects/
+Disallow: /content/projects/
+Disallow: /unlisted/
+
 User-agent: *
 Disallow: /unlisted/
